@@ -1,16 +1,37 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import { CharacterCounter } from './components/CharacterCounter/CharacterCounter';
+import type { TextStats } from './types';
 import './App.css'
 
+// Assuming an average of 200 words per minute
+ const wordsPerMinute = 200; 
+ 
 function App() {
-  const [count, setCount] = useState(0)
+  const [text, setText] = useState('');
+  // const [stats, setStats] = useState('');
+
+const handleChangeOfText = (newText:string)=>{
+  setText(newText)
+}
+
+const stats:TextStats= {
+  characterCount: text.length,
+  wordCount: text.trim() ===""?0:text.trim().split(/\s+/).length,
+  readingTime: text.trim() === '' ? 0 : text.trim().split(/\s+/).length / wordsPerMinute,
+}
 
   return (
-    <>
-      "Hello"
-      
-    </>
+    <div>
+     <p>Start typing your content here</p>
+      <CharacterCounter
+        text={text}
+        stats={stats}
+        onTextChange={handleChangeOfText}
+        minWords={25}
+        maxWords={100}
+        targetReadingTime={2}
+      />
+    <div/>
   )
 }
 
