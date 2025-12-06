@@ -19,19 +19,18 @@ const stats:TextStats= {
   wordCount: text.trim() ===""?0:text.trim().split(/\s+/).length,
   readingTime: text.trim() === '' ? 0 : text.trim().split(/\s+/).length / wordsPerMinute,
 }
-
   return (
-    <div>
+    <div className='container'>
      <p>Start typing your content here</p>
       <CharacterCounter
         text={text}
         stats={stats}
-        onTextChange={handleChangeOfText}
+        onTextChange ={handleChangeOfText}
         minWords={25}
         maxWords={100}
         targetReadingTime={2}
       />
-    <div/>
+    </div>
   )
 }
 

@@ -71,3 +71,68 @@ export default defineConfig([
   },
 ])
 ```
+
+
+import React from 'react';
+import { TextInput } from '../TextInput/TextInput';
+import { StatsDisplay } from '../StatsDisplay/StatsDisplay';
+import type { CharacterCounterProps, TextStats } from '../../types';
+
+// Props interface: combines runtime data + optional config
+interface Props extends CharacterCounterProps {
+  text: string;
+  stats: TextStats;
+  onTextChange: (value: string) => void;
+}
+
+export const CharacterCounter: React.FC<Props> = ({
+  text,
+  stats,
+  onTextChange,
+  minWords,
+  maxWords,
+  targetReadingTime,
+}) => {
+  const isTooShort = minWords ? stats.wordCount < minWords : false;
+  const isTooLong = maxWords ? stats.wordCount > maxWords : false;
+  const readingTimeReached = targetReadingTime
+    ? stats.readingTime >= targetReadingTime
+    : false;
+
+  return (
+    <div className="space-y-4">
+      <TextInput onTextChange={onTextChange} initialValue={text} />
+
+      <StatsDisplay stats={stats} showReadingTime={true} />
+
+      <div className="text-sm space-y-1">
+        {minWords && (
+          <p className={isTooShort ? 'text-red-600 font-bold' : ''}>
+            Min Words: {minWords}
+          </p>
+        )}
+        {maxWords && (
+          <p className={isTooLong ? 'text-red-600 font-bold' : ''}>
+            Max Words: {maxWords}
+          </p>
+        )}
+        {targetReadingTime && (
+          <p className={readingTimeReached ? 'text-green-600 font-bold' : ''}>
+            Target Reading Time: {targetReadingTime} min
+          </p>
+        )}
+      </div>
+
+      {targetReadingTime && (
+        <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+          <div
+            className="h-full bg-green-500 transition-all"
+            style={{
+              width: `${Math.min((stats.readingTime / targetReadingTime) * 100, 100)}%`,
+            }}
+          />
+        </div>
+      )}
+    </div>
+  );
+};
