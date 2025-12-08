@@ -135,13 +135,12 @@ export const CharacterCounter = ({
             {/* Words */}
 
             <div>
-               <StatsDisplay stats={stats} sections="words" />
-               <p
-                  className={`stats-value ${
-                     isWordCountDanger ? "danger" : ""
-                  }`}>
-                  {stats.wordCount}
-               </p>
+               {/* <StatsDisplay stats={stats} sections="words" /> */}
+               <StatsDisplay
+                  stats={stats}
+                  sections="words"
+                  isDanger={isWordCountDanger} // pass danger prop
+               />
 
                {/* Min | Max | Target */}
                <div className="word-limit">

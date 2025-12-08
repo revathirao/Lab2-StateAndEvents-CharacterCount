@@ -3,6 +3,7 @@ import type { StatsDisplayProps } from "../../types/index";
 interface StatsDisplayPropsWithSection extends StatsDisplayProps {
    sections?: "characters" | "words" | "reading";
    showReadingTime?: boolean;
+   isDanger?: boolean;
 }
 
 function formatReadingTime(readingTime: number) {
@@ -15,6 +16,7 @@ export const StatsDisplay = ({
    stats,
    showReadingTime,
    sections,
+   isDanger = false, // default false
 }: StatsDisplayPropsWithSection) => {
    if (sections === "characters") {
       return (
@@ -29,7 +31,10 @@ export const StatsDisplay = ({
       return (
          <div className="stats-item">
             <p className="stats-label">Words</p>
-            <p className="stats-value">{stats.wordCount}</p>
+            {/* <p className="stats-value">{stats.wordCount}</p> */}
+            <p className={`stats-value ${isDanger ? "danger" : ""}`}>
+               {stats.wordCount}
+            </p>
          </div>
       );
    }
