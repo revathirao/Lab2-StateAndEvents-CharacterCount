@@ -145,3 +145,5 @@ Making sure the min/max word limits updated correctly.
 Displaying validation colors without breaking the layout.
 
 ## screenshot
+
+![alt text](image.png)

@@ -25,7 +25,6 @@ function App() {
    };
    return (
       <div className="container">
-         {/* <p>Start typing your content here</p> */}
          <CharacterCounter
             text={text}
             stats={stats}
