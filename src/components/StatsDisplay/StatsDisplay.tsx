@@ -31,7 +31,6 @@ export const StatsDisplay = ({
       return (
          <div className="stats-item">
             <p className="stats-label">Words</p>
-            {/* <p className="stats-value">{stats.wordCount}</p> */}
             <p className={`stats-value ${isDanger ? "danger" : ""}`}>
                {stats.wordCount}
             </p>

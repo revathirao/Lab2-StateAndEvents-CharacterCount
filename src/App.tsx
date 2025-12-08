@@ -30,9 +30,9 @@ function App() {
             text={text}
             stats={stats}
             onTextChange={handleChangeOfText}
-            minWords={25}
+            minWords={20}
             maxWords={100}
-            targetReadingTime={2}
+            targetReadingTime={1}
          />
       </div>
    );

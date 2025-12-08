@@ -14,6 +14,8 @@ export const TextInput: React.FC<TextInputProps> = ({
             defaultValue={initialValue}
             onChange={(e) => onTextChange(e.target.value)}
             rows={6}
+            aria-label="Text input area"
+            aria-live="polite"
          />
       </div>
    );
