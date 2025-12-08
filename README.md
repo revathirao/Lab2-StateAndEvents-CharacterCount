@@ -47,56 +47,27 @@ You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-re
 
 ```js
 // eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+import reactX from "eslint-plugin-react-x";
+import reactDom from "eslint-plugin-react-dom";
 
 export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
+   globalIgnores(["dist"]),
+   {
+      files: ["**/*.{ts,tsx}"],
+      extends: [
+         // Other configs...
+         // Enable lint rules for React
+         reactX.configs["recommended-typescript"],
+         // Enable lint rules for React DOM
+         reactDom.configs.recommended,
+      ],
+      languageOptions: {
+         parserOptions: {
+            project: ["./tsconfig.node.json", "./tsconfig.app.json"],
+            tsconfigRootDir: import.meta.dirname,
+         },
+         // other options...
       },
-      // other options...
-    },
-  },
-])
-
-
-.word-limit {
-   margin-top: 10px;
-   text-align: center;
-   font-size: 14px;
-   gap: 10px;
-   display: flex;
-   align-items: center;
-   justify-content: center;
-}
-
-.word-limit span {
-   padding: 2px 0px;
-   /* Default color for non-danger/success states */
-   color: #495057;
-}
-
-.word-limit span:not(:last-child)::after {
-   content: "|"; /* The pipe character */
-   margin-left: 10px; /* Space between the text and the pipe */
-   margin-right: 10px; /* Space between the pipe and the next text */
-   color: #ced4da; /* A neutral color for the pipe */
-}
-
-
-
-
-
+   },
+]);
 ```

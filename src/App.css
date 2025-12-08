@@ -47,7 +47,6 @@ textarea {
 }
 
 .stats-wrapper {
-   /* max-width: 1000px; */
    box-sizing: border-box; /* include padding in width*/
    background: whitesmoke;
    border-radius: 10px;
